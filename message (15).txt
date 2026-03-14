@@ -1,0 +1,331 @@
+---- ⚡ Ultimate Roblox Script V10 ⚡ ----
+----discord.gg/kanyehub
+local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+local TweenService = game:GetService("TweenService")
+local RunService = game:GetService("RunService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Workspace = game:GetService("Workspace")
+local Camera = Workspace.CurrentCamera
+
+local localPlayer = Players.LocalPlayer
+local playerGui = localPlayer:WaitForChild("PlayerGui")
+
+-- Main ScreenGui
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "PaintballSpammer"
+screenGui.ResetOnSpawn = false
+screenGui.Parent = playerGui
+
+-- Main Frame (Compact Design)
+local mainFrame = Instance.new("Frame")
+mainFrame.Name = "MainFrame"
+mainFrame.Size = UDim2.new(0, 144, 0, 125)
+mainFrame.Position = UDim2.new(1, -340, 0, 10)  -- Top-right corner
+mainFrame.BackgroundColor3 = Color3.fromRGB(10, 10, 10)
+mainFrame.BackgroundTransparency = 0.1
+mainFrame.BorderSizePixel = 0
+mainFrame.Active = true
+mainFrame.Parent = screenGui
+
+local mainCorner = Instance.new("UICorner")
+mainCorner.CornerRadius = UDim.new(0, 10)
+mainCorner.Parent = mainFrame
+
+local mainStroke = Instance.new("UIStroke")
+mainStroke.Color = Color3.fromRGB(210, 210, 210)
+mainStroke.Thickness = 1.6
+mainStroke.Parent = mainFrame
+
+-- Header (Top Bar)
+local header = Instance.new("Frame")
+header.Name = "Header"
+header.Size = UDim2.new(1, 0, 0, 22)
+header.Position = UDim2.new(0, 0, 0, 0)
+header.BackgroundTransparency = 1
+header.Parent = mainFrame
+
+-- Title Label
+local titleLabel = Instance.new("TextLabel")
+titleLabel.Size = UDim2.new(1, -16, 0, 22)
+titleLabel.Position = UDim2.new(0, 10, 0, 2)
+titleLabel.BackgroundTransparency = 1
+titleLabel.Text = "Paintball Spammer"
+titleLabel.Font = Enum.Font.LuckiestGuy
+titleLabel.TextColor3 = Color3.fromRGB(240, 240, 240)
+titleLabel.TextSize = 11
+titleLabel.TextXAlignment = Enum.TextXAlignment.Left
+titleLabel.Parent = header
+
+-- Minimize Button
+local minimizeButton = Instance.new("TextButton")
+minimizeButton.Size = UDim2.new(0, 19, 0, 19)
+minimizeButton.Position = UDim2.new(1, -22, 0, 1)
+minimizeButton.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+minimizeButton.Text = "▼"
+minimizeButton.Font = Enum.Font.GothamBold
+minimizeButton.TextSize = 14.4
+minimizeButton.TextColor3 = Color3.fromRGB(240, 240, 240)
+minimizeButton.BorderSizePixel = 0
+minimizeButton.Parent = header
+
+local minCorner = Instance.new("UICorner")
+minCorner.CornerRadius = UDim.new(0, 4)
+minCorner.Parent = minimizeButton
+
+-- Content Frame
+local contentFrame = Instance.new("Frame")
+contentFrame.Name = "ContentFrame"
+contentFrame.Size = UDim2.new(1, 0, 1, -22)
+contentFrame.Position = UDim2.new(0, 0, 0, 22)
+contentFrame.BackgroundTransparency = 1
+contentFrame.Parent = mainFrame
+
+local contentList = Instance.new("UIListLayout")
+contentList.Padding = UDim.new(0, 4)
+contentList.HorizontalAlignment = Enum.HorizontalAlignment.Center
+contentList.Parent = contentFrame
+
+local contentPadding = Instance.new("UIPadding")
+contentPadding.PaddingTop = UDim.new(0, 6)
+contentPadding.PaddingBottom = UDim.new(0, 6)
+contentPadding.Parent = contentFrame
+
+-- Aimbot Toggle Section
+local aimbotFrame = Instance.new("Frame")
+aimbotFrame.Size = UDim2.new(1, -16, 0, 22)
+aimbotFrame.BackgroundTransparency = 1
+aimbotFrame.Parent = contentFrame
+
+local aimbotLabel = Instance.new("TextLabel")
+aimbotLabel.Size = UDim2.new(0.4, 0, 1, 0)
+aimbotLabel.Position = UDim2.new(0, 0, 0, 0)
+aimbotLabel.BackgroundTransparency = 1
+aimbotLabel.Text = "Aimbot"
+aimbotLabel.Font = Enum.Font.GothamBold
+aimbotLabel.TextSize = 10
+aimbotLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+aimbotLabel.TextXAlignment = Enum.TextXAlignment.Left
+aimbotLabel.Parent = aimbotFrame
+
+local aimbotButton = Instance.new("TextButton")
+aimbotButton.Size = UDim2.new(0.6, -4, 0, 17)
+aimbotButton.Position = UDim2.new(0.4, 0, 0, 2)
+aimbotButton.BackgroundColor3 = Color3.fromRGB(30, 30, 30)
+aimbotButton.Text = "OFF"
+aimbotButton.Font = Enum.Font.GothamBold
+aimbotButton.TextSize = 10.4
+aimbotButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+aimbotButton.AutoButtonColor = false
+aimbotButton.BorderSizePixel = 0
+aimbotButton.Parent = aimbotFrame
+
+local aimbotCorner = Instance.new("UICorner")
+aimbotCorner.CornerRadius = UDim.new(0, 6)
+aimbotCorner.Parent = aimbotButton
+
+-- Keybind Section
+local keybindFrame = Instance.new("Frame")
+keybindFrame.Size = UDim2.new(1, -16, 0, 22)
+keybindFrame.BackgroundTransparency = 1
+keybindFrame.Parent = contentFrame
+
+local keybindLabel = Instance.new("TextLabel")
+keybindLabel.Size = UDim2.new(0.4, 0, 1, 0)
+keybindLabel.BackgroundTransparency = 1
+keybindLabel.Text = "Keybind"
+keybindLabel.Font = Enum.Font.GothamBold
+keybindLabel.TextSize = 10
+keybindLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+keybindLabel.TextXAlignment = Enum.TextXAlignment.Left
+keybindLabel.Parent = keybindFrame
+
+local keybindButton = Instance.new("TextButton")
+keybindButton.Size = UDim2.new(0.6, -4, 0, 17)
+keybindButton.Position = UDim2.new(0.4, 0, 0, 2)
+keybindButton.BackgroundColor3 = Color3.fromRGB(70, 70, 70)
+keybindButton.Text = "T"
+keybindButton.Font = Enum.Font.GothamBold
+keybindButton.TextSize = 10.4
+keybindButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+keybindButton.AutoButtonColor = false
+keybindButton.BorderSizePixel = 0
+keybindButton.Parent = keybindFrame
+
+local keybindCorner = Instance.new("UICorner")
+keybindCorner.CornerRadius = UDim.new(0, 6)
+keybindCorner.Parent = keybindButton
+
+-- Discord Link
+local discordLabel = Instance.new("TextLabel")
+discordLabel.Size = UDim2.new(1, -16, 0, 12)
+discordLabel.BackgroundTransparency = 1
+discordLabel.Text = "DISCORD.GG/KANYEHUB"
+discordLabel.Font = Enum.Font.Gotham
+discordLabel.TextSize = 9
+discordLabel.TextColor3 = Color3.fromRGB(200, 200, 200)
+discordLabel.TextXAlignment = Enum.TextXAlignment.Center
+discordLabel.Parent = contentFrame
+
+-- Variables
+local isAimbotEnabled = false
+local aimbotConnection = nil
+local currentTarget = nil
+
+-- Find Paintball Gun
+local function getPaintballGun()
+	local backpack = localPlayer:FindFirstChild("Backpack")
+	if backpack then
+		local gun = backpack:FindFirstChild("Paintball Gun") or backpack:FindFirstChild("PaintballGun")
+		if gun then return gun end
+	end
+	
+	local character = localPlayer.Character
+	if character then
+		local gun = character:FindFirstChild("Paintball Gun") or character:FindFirstChild("PaintballGun")
+		if gun then return gun end
+	end
+	return nil
+end
+
+-- Equip and Activate Gun
+local function equipAndShoot()
+	local gun = getPaintballGun()
+	if gun then
+		local character = localPlayer.Character
+		if character and character:FindFirstChild("Humanoid") then
+			character.Humanoid:EquipTool(gun)
+			gun:Activate()  -- Fire the paintball
+		end
+	end
+end
+
+-- Find Closest Player (for Aimbot)
+local function getClosestPlayer()
+	local closest = nil
+	local shortestDistance = math.huge
+	local myPos = localPlayer.Character and localPlayer.Character:FindFirstChild("HumanoidRootPart") and localPlayer.Character.HumanoidRootPart.Position
+	
+	if not myPos then return nil end
+	
+	for _, player in ipairs(Players:GetPlayers()) do
+		if player ~= localPlayer and player.Character and player.Character:FindFirstChild("HumanoidRootPart") then
+			local dist = (player.Character.HumanoidRootPart.Position - myPos).Magnitude
+			if dist < shortestDistance and dist < 200 then  -- Max range
+				shortestDistance = dist
+				closest = player
+			end
+		end
+	end
+	return closest
+end
+
+-- Aimbot Logic (Aim + Spam Shoot)
+local function startAimbot()
+	if aimbotConnection then return end
+	
+	aimbotConnection = RunService.Heartbeat:Connect(function()
+		if not isAimbotEnabled then return end
+		
+		local character = localPlayer.Character
+		if not character or not character:FindFirstChild("HumanoidRootPart") then return end
+		
+		currentTarget = getClosestPlayer()
+		if currentTarget and currentTarget.Character and currentTarget.Character:FindFirstChild("HumanoidRootPart") then
+			-- Aim Camera at target
+			local targetPos = currentTarget.Character.HumanoidRootPart.Position
+			local myPos = character.HumanoidRootPart.Position
+			Camera.CFrame = CFrame.lookAt(myPos, targetPos)
+			
+			-- Spam shoot
+			equipAndShoot()
+		end
+	end)
+end
+
+local function stopAimbot()
+	if aimbotConnection then
+		aimbotConnection:Disconnect()
+		aimbotConnection = nil
+	end
+	isAimbotEnabled = false
+end
+
+-- Toggle Aimbot
+local function toggleAimbot()
+	isAimbotEnabled = not isAimbotEnabled
+	
+	if isAimbotEnabled then
+		aimbotButton.Text = "ON"
+		aimbotButton.BackgroundColor3 = Color3.fromRGB(0, 170, 0)  -- Green
+		startAimbot()
+		print("[Paintball Spammer] Aimbot ENABLED - Spamming shots!")
+	else
+		aimbotButton.Text = "OFF"
+		aimbotButton.BackgroundColor3 = Color3.fromRGB(30, 30, 30)  -- Default
+		stopAimbot()
+		print("[Paintball Spammer] Aimbot DISABLED")
+	end
+end
+
+-- UI Interactions
+aimbotButton.MouseButton1Click:Connect(toggleAimbot)
+
+-- Minimize Button (Toggles visibility of content)
+local isMinimized = false
+minimizeButton.MouseButton1Click:Connect(function()
+	isMinimized = not isMinimized
+	if isMinimized then
+		contentFrame.Visible = false
+		mainFrame.Size = UDim2.new(0, 144, 0, 22)
+		minimizeButton.Text = "▲"
+	else
+		contentFrame.Visible = true
+		mainFrame.Size = UDim2.new(0, 144, 0, 125)
+		minimizeButton.Text = "▼"
+	end
+end)
+
+-- Keybind: T to toggle Aimbot
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+	if gameProcessed then return end
+	if input.KeyCode == Enum.KeyCode.T then
+		toggleAimbot()
+	end
+end)
+
+-- Auto-Equip on Character Respawn
+localPlayer.CharacterAdded:Connect(function(character)
+	-- Wait for gun to load
+	task.wait(1)
+	if isAimbotEnabled then
+		equipAndShoot()
+	end
+end)
+
+-- Initial Setup
+print("[Paintball Spammer] Loaded successfully! Press T to toggle Aimbot.")
+print("[Paintball Spammer] Join discord.gg/kanyehub for updates!")
+
+-- Remote Spam Fallback (from log: ReplicatedStorage.Packages.Net.RE/PB|:@xCwG&6DM78=/Yq@w)
+-- If your game uses this, it will auto-fire on aimbot
+local netFolder = ReplicatedStorage:FindFirstChild("Packages") and ReplicatedStorage.Packages:FindFirstChild("Net")
+if netFolder then
+	local paintballRE = netFolder:FindFirstChild("RE") and netFolder.RE:FindFirstChild("PB|:@xCwG&6DM78=/Yq@w")  -- Exact from log
+	if paintballRE then
+		-- Hook into aimbot to fire remote too (for extra spam)
+		local oldStart = startAimbot
+		startAimbot = function()
+			oldStart()
+			-- Additional remote spam in loop
+			task.spawn(function()
+				while isAimbotEnabled do
+					task.wait(0.05)  -- Super spam
+					if currentTarget then
+						paintballRE:FireServer(currentTarget)  -- Adapt args if needed
+					end
+				end
+			end)
+		end
+	end
+end
